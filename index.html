@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIO-3505 exam guide</title>
-<meta name="claude:search" content="An exam study guide for a master's ecology course on ecological interactions, covering four lecturers' modules: predation, trait-mediated interactions, positive interactions, niche, community, competition, food webs, parasitism and the Anthropocene. Each module lists learning goals, must-know points, definitions, key studies and model answers to exam questions, with a tab of parasite life-cycle diagrams, tabs for multiple-choice quizzes, flip-style oral practice cards and a table of course files. Deep green field-notebook look.">
+<meta name="claude:search" content="An exam study guide for a master's ecology course on ecological interactions, covering four lecturers' modules: predation, trait-mediated interactions, positive interactions, niche, community, competition, food webs, parasitism and the Anthropocene. Each module lists learning goals, must-know points, definitions, key studies and model answers to exam questions, with parasite life-cycle diagrams in the parasitism module, tabs for multiple-choice quizzes, flip-style oral practice cards and a table of course files. Deep green field-notebook look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ details.paper .take{background:rgba(127,127,127,.08);border-radius:8px;padding:2
 </div></header>
 
 <nav class="tabs" aria-label="Tabs"><div class="scroll">
- <a href="#guide">Study guide</a><a href="#cycles">Life cycles</a><a href="#quizzes">Quizzes</a><a href="#cards">Oral cards</a><a href="#files">Course files</a>
+ <a href="#guide">Study guide</a><a href="#quizzes">Quizzes</a><a href="#cards">Oral cards</a><a href="#files">Course files</a>
 </div><div class="sub" id="subnav"><div class="scroll" id="subl"></div></div></nav>
 
 <main>
@@ -154,12 +154,6 @@ details.paper .take{background:rgba(127,127,127,.08);border-radius:8px;padding:2
  <div id="guide"></div>
 </div></section>
 
-<section class="view" id="v-cycles" hidden><div class="wrap">
- <h2>Parasite life cycles</h2>
- <p>Every parasite named in the parasitism module, as a cycle. Boxes are hosts or stages, arrows show how the parasite gets to the next one, and an <b style="color:var(--acc)">orange arrow</b> is the step the parasite manipulates. In the study guide, parasite names marked with ↻ link here; your browser’s back button takes you back to where you were.</p>
- <div class="cjump" id="cjump"></div>
- <div id="cyc"></div>
-</div></section>
 
 <section class="view" id="v-quizzes" hidden><div class="wrap quiz">
  <h2>Multiple-choice quizzes</h2>
@@ -692,7 +686,7 @@ pts:['Infected killifish are 10–30× more likely to be eaten by birds (Laffert
 const $=id=>document.getElementById(id);
 const L=['markus','brathen','raul','selbach'].map(k=>G[k]);
 $('lects').innerHTML=L.map(l=>`<a href="#guide-${l.id}"><b>${l.full}</b><span>${l.topics.join(' · ')}</span></a>`).join('');
-$('subl').innerHTML=L.map(l=>`<a class="l" href="#guide-${l.id}">${l.name}</a>`+l.mods.map(m=>`<a href="#guide-${m.id}">${m.t}</a>`).join('')).join('');
+$('subl').innerHTML=L.map(l=>`<a class="l" href="#guide-${l.id}">${l.name}</a>`+l.mods.map(m=>`<a href="#guide-${m.id}">${m.t}</a>`+(m.id==='parasitism'?'<a href="#cycles">Life cycles</a>':'')).join('')).join('');
 const pf=p=>{const F=G.pfigs||{},s=p.c.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&'),k=Object.keys(F).find(k=>s.startsWith(k));return k?`<div class="pq"><h5>Key figures</h5>${F[k].join('')}</div>`:''};
 const pap=id=>{const P=(G.papers||{})[id];if(!P)return(id==='niche'||id==='community')?`<div class="papers"><h4>Seminar papers</h4><p class="note">Bråthen’s niche and community teaching has no separate seminar paper; her colloquium question list is the exam focus.</p></div>`:'';
 return `<div class="papers"><h4>Seminar papers: what they asked, did and found</h4><div class="tools"><button class="btn ghost" type="button" data-openp="${id}">Open all papers</button></div>${P.map(p=>`<details class="paper"><summary><b>${p.c}</b><span class="gist">${p.gist}</span></summary><div class="pb">
@@ -709,6 +703,7 @@ const mod=m=>`<article class="mod" id="m-${m.id}"><h3>${m.t}</h3>
 <h4>Exam questions with model answers</h4>
 <div class="tools"><button class="btn ghost" type="button" data-open="${m.id}">Open all answers</button></div>
 ${m.qs.map(q=>`<details class="qa"><summary>${q[0]}</summary><div class="a">${q[1]}</div></details>`).join('')}
+${m.id==='parasitism'?`<div class="papers" id="cycles"><h4>Parasite life cycles</h4><p>Every parasite named in the parasitism module, as a cycle. Boxes are hosts or stages, arrows show how the parasite gets to the next one, and an <b style="color:var(--acc)">orange arrow</b> is the step the parasite manipulates. Parasite names marked with ↻ in this guide jump here; “Back” returns you to where you were.</p><div class="cjump" id="cjump"></div><div id="cyc"></div></div>`:''}
 ${pap(m.id)}
 </article>`;
 $('guide').innerHTML=L.map(l=>`<div class="lect" id="l-${l.id}"><h2>${l.full}<small>${l.topics.join(' · ')}</small></h2><div class="style"><p><b>How they examine:</b> ${l.style}</p></div>${l.mods.map(mod).join('')}</div>`).join('');
@@ -772,7 +767,7 @@ $('cyc').innerHTML=CY.map(cyc).join('');
 /* link parasite names in the guide to their life cycle */
 {const terms=CY.flatMap(c=>c.match.map(m=>[m,c.id])).sort((a,b)=>b[0].length-a[0].length);
  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp('\\b('+terms.map(t=>esc(t[0])).join('|')+')\\b'),ix=Object.fromEntries(terms);
- const w=document.createTreeWalker($('guide'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,svg,summary,button,h4')?NodeFilter.FILTER_REJECT:re.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
+ const w=document.createTreeWalker($('guide'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('a,svg,summary,button,h4,#cycles')?NodeFilter.FILTER_REJECT:re.test(n.data)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP});
  const ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const f=document.createDocumentFragment();let rest=n.data,mm;while(mm=rest.match(re)){f.append(rest.slice(0,mm.index));const a=document.createElement('a');a.className='lc';a.href='#cycles-'+ix[mm[1]];a.title='See its life cycle';a.textContent=mm[1];f.append(a);rest=rest.slice(mm.index+mm[1].length)}f.append(rest);n.replaceWith(f)});}
 }catch(err){console.error(err)}
@@ -780,14 +775,14 @@ let backY=null;
 document.addEventListener('click',e=>{if(e.target.closest('a.lc'))backY=scrollY;const b=e.target.closest('[data-back]');if(b&&backY!==null){e.preventDefault();history.back()}});
 
 /* routing */
-const views=['guide','cycles','quizzes','cards','files'];
-function route(){const h=location.hash.slice(1)||'guide';let v=h.startsWith('guide')?'guide':h.startsWith('cycles')?'cycles':h;if(!views.includes(v))v='guide';
+const views=['guide','quizzes','cards','files'];
+function route(){const h=location.hash.slice(1)||'guide';let v=(h.startsWith('guide')||h.startsWith('cycles'))?'guide':h;if(!views.includes(v))v='guide';
  views.forEach(x=>$('v-'+x).hidden=x!==v);
  document.querySelectorAll('nav.tabs > .scroll a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));
  $('subnav').hidden=v!=='guide';
- if(v==='guide'&&backY!==null){window.scrollTo(0,backY);backY=null}
+ if(h.startsWith('cycles')){const el=h==='cycles'?$('cycles'):$('cy-'+h.slice(7));if(el)el.scrollIntoView();}
+ else if(v==='guide'&&backY!==null){window.scrollTo(0,backY);backY=null}
  else if(h.startsWith('guide-')){const id=h.slice(6);const el=$('l-'+id)||$('m-'+id);if(el)el.scrollIntoView();}
- else if(h.startsWith('cycles-')){const el=$('cy-'+h.slice(7));if(el)el.scrollIntoView();}
  else window.scrollTo(0,0);}
 addEventListener('hashchange',route);addEventListener('popstate',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;const h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();if(location.hash!==h){try{history.pushState(null,'',h)}catch(_){location.hash=h;return}}route()});
